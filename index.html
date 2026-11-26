@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CESA - Centro Educacional Santo Agostinho. Educação Infantil de excelência em Período Integral para crianças de 3 a 5 anos (Maternal 3, Pré 1 e Pré 2), com valores agostinianos, acolhimento e desenvolvimento lúdico." />
+  <title>CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO) — Educação Infantil (3 a 5 anos)</title>
+
+  <!-- Importação da fonte DM Sans do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE DESIGN & PALETA OFICIAL CESA
+       ========================================================================== */
+    :root {
+      --navy-primary: #0A2240;
+      --navy-light: #133663;
+      --navy-dark: #061529;
+      --crimson-primary: #E31C25;
+      --crimson-hover: #C2141C;
+      --burgundy-accent: #8B151B;
+      --flame-gold: #F59E0B;
+      --flame-gold-soft: #FEF3C7;
+
+      --bg-white: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0A2240;
+      --text-body: #334155;
+      --text-muted: #6B7280;
+      --border-light: #E2E8F0;
+
+      --font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1200px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 4px 12px rgba(10, 34, 64, 0.06);
+      --shadow-md: 0 12px 28px rgba(10, 34, 64, 0.10);
+      --shadow-lg: 0 20px 44px rgba(10, 34, 64, 0.14);
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--text-body);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-family);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section--alt {
+      background-color: var(--bg-soft);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: rgba(227, 28, 37, 0.09);
+      color: var(--crimson-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      min-height: 48px;
+    }
+
+    .btn--primary {
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(227, 28, 37, 0.26);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--crimson-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(227, 28, 37, 0.34);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      border-color: var(--navy-primary);
+      color: var(--navy-primary);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn--sm {
+      padding: 0.65rem 1.25rem;
+      font-size: 0.9rem;
+      min-height: 42px;
+    }
+
+    .topbar {
+      background-color: var(--navy-primary);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.84rem;
+      padding: 0.45rem 0;
+    }
+
+    .topbar__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar__info {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .topbar__badge {
+      background-color: var(--flame-gold);
+      color: var(--navy-dark);
+      font-weight: 700;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand__logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand__name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand__sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav__list {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav__link {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2.5px;
+      background-color: var(--crimson-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav__link:hover,
+    .nav__link.active {
+      color: var(--crimson-primary);
+    }
+
+    .nav__link:hover::after,
+    .nav__link.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem;
+      color: var(--navy-primary);
+      cursor: pointer;
+      min-width: 46px;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      position: relative;
+      padding: 4.5rem 0 5.5rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 60%, #FEF2F2 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(10, 34, 64, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3.5rem;
+    }
+
+    .hero__pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero__pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--crimson-primary);
+    }
+
+    .hero__title {
+      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero__title span {
+      color: var(--crimson-primary);
+    }
+
+    .hero__desc {
+      font-size: 1.12rem;
+      color: var(--text-body);
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero__metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric__number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.1;
+    }
+
+    .metric__number span {
+      color: var(--crimson-primary);
+    }
+
+    .metric__label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    .hero__visual {
+      position: relative;
+    }
+
+    .hero__image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 6px solid #FFFFFF;
+    }
+
+    .hero__image-wrap img {
+      width: 100%;
+      height: 470px;
+      object-fit: cover;
+    }
+
+    .hero__floating-card {
+      position: absolute;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      border: 1px solid var(--border-light);
+      max-width: 265px;
+    }
+
+    .hero__floating-card--top {
+      top: 1.5rem;
+      left: -1.5rem;
+    }
+
+    .hero__floating-card--bottom {
+      bottom: 1.5rem;
+      right: -1.25rem;
+    }
+
+    .floating-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .floating-icon--red {
+      background-color: rgba(227, 28, 37, 0.12);
+      color: var(--crimson-primary);
+    }
+
+    .floating-icon--gold {
+      background-color: var(--flame-gold-soft);
+      color: #D97706;
+    }
+
+    .floating-text strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--navy-primary);
+      font-weight: 700;
+    }
+
+    .floating-text span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about__media {
+      position: relative;
+    }
+
+    .about__img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+    }
+
+    .about__quote-box {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      margin-top: -3rem;
+      margin-left: 1.5rem;
+      margin-right: 1.5rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-md);
+      border-left: 5px solid var(--crimson-primary);
+    }
+
+    .about__quote-box p {
+      font-style: italic;
+      font-size: 0.98rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .about__quote-box cite {
+      font-style: normal;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--flame-gold);
+    }
+
+    .about__content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--navy-primary);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+    }
+
+    .about__content > p {
+      margin-bottom: 1.25rem;
+      color: var(--text-body);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .pillar-card {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      background-color: #FFFFFF;
+      border-color: var(--crimson-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-card__title {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .pillar-card__desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .infantil-overview {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      margin-bottom: 3rem;
+    }
+
+    .infantil-overview__media {
+      position: relative;
+      min-height: 360px;
+    }
+
+    .infantil-overview__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .infantil-overview__badge {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .infantil-overview__body {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .infantil-overview__title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .infantil-overview__text {
+      color: var(--text-body);
+      margin-bottom: 1.35rem;
+      font-size: 1rem;
+    }
+
+    .infantil-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .infantil-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+    }
+
+    .infantil-checklist li::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: rgba(227, 28, 37, 0.12);
+      color: var(--crimson-primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .stages-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 1.75rem;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stage-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      border-top: 4px solid var(--navy-primary);
+    }
+
+    .stage-card:nth-child(even) {
+      border-top-color: var(--crimson-primary);
+    }
+
+    .stage-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-card__age {
+      display: inline-block;
+      width: fit-content;
+      background-color: var(--bg-soft);
+      color: var(--navy-primary);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.8rem;
+    }
+
+    .stage-card__name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .stage-card__desc {
+      font-size: 0.91rem;
+      color: var(--text-body);
+      margin-bottom: 1.1rem;
+      flex-grow: 1;
+    }
+
+    .stage-card__focus {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-light);
+      margin-bottom: 1rem;
+    }
+
+    .stage-card__focus strong {
+      color: var(--navy-primary);
+    }
+
+    .differentials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .diff-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .diff-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--navy-primary);
+    }
+
+    .diff-card__icon {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-primary), var(--navy-light));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .diff-card:nth-child(2) .diff-card__icon {
+      background: linear-gradient(135deg, var(--crimson-primary), var(--burgundy-accent));
+    }
+
+    .diff-card:nth-child(4) .diff-card__icon {
+      background: linear-gradient(135deg, var(--burgundy-accent), var(--crimson-primary));
+    }
+
+    .diff-card__title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .diff-card__desc {
+      font-size: 0.94rem;
+      color: var(--text-body);
+    }
+
+    .cta-banner {
+      margin-top: 3.5rem;
+      background: linear-gradient(120deg, var(--navy-primary) 0%, var(--navy-light) 65%, var(--burgundy-accent) 100%);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 3rem;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-banner__text h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-banner__text p {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 620px;
+    }
+
+    .infra-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .infra-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 280px;
+      box-shadow: var(--shadow-sm);
+      grid-column: span 6;
+    }
+
+    .infra-card--wide {
+      grid-column: span 7;
+    }
+
+    .infra-card--narrow {
+      grid-column: span 5;
+    }
+
+    .infra-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .infra-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .infra-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 34, 64, 0.92) 0%, rgba(10, 34, 64, 0.25) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .infra-card__tag {
+      display: inline-block;
+      width: fit-content;
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.55rem;
+    }
+
+    .infra-card__title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .infra-card__desc {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info__badge {
+      display: inline-block;
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--flame-gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .contact-info h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-info > p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2rem;
+      font-size: 0.98rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-item__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--flame-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-item span {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background-color: #16A34A;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      transition: var(--transition);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803D;
+      transform: translateY(-2px);
+    }
+
+    .contact-form-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-form-card > p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group--full {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--navy-primary);
+      background-color: var(--bg-soft);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(10, 34, 64, 0.1);
+    }
+
+    .form-control.error {
+      border-color: var(--crimson-primary);
+      background-color: #FEF2F2;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--crimson-primary);
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 0.94rem;
+    }
+
+    .form-feedback.show {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .footer {
+      background-color: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding-top: 4.5rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.9fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer__logo-box {
+      display: inline-block;
+      background-color: #FFFFFF;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .footer__logo-box img {
+      height: 62px;
+      width: auto;
+    }
+
+    .footer__about {
+      margin-top: 1.15rem;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 340px;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background-color: var(--crimson-primary);
+      transform: translateY(-2px);
+    }
+
+    .footer__title {
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    .footer__links a:hover {
+      color: var(--flame-gold);
+      padding-left: 4px;
+    }
+
+    .footer__bottom {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(6, 21, 41, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal {
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      padding: 2rem;
+      border-top: 6px solid var(--crimson-primary);
+    }
+
+    .modal__close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-soft);
+      color: var(--navy-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal__close:hover {
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+    }
+
+    .modal__badge {
+      display: inline-block;
+      background-color: rgba(10, 34, 64, 0.08);
+      color: var(--navy-primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.75rem;
+    }
+
+    .modal__title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-primary);
+      margin-bottom: 0.75rem;
+      padding-right: 2rem;
+    }
+
+    .modal__desc {
+      color: var(--text-body);
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    .modal__list {
+      background-color: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .modal__list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.93rem;
+      color: var(--navy-primary);
+      font-weight: 500;
+    }
+
+    .modal__list li::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 1024px) {
+      .hero__grid,
+      .about__grid,
+      .infantil-overview,
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .stages-grid,
+      .differentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero__floating-card--top {
+        left: 1rem;
+      }
+
+      .hero__floating-card--bottom {
+        right: 1rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .brand__logo-img {
+        height: 54px;
+      }
+
+      .nav {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: #FFFFFF;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav__list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .nav__link {
+        display: block;
+        width: 100%;
+        padding: 0.65rem 0;
+        font-size: 1.05rem;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .hero {
+        padding: 2.75rem 0 4rem;
+      }
+
+      .hero__image-wrap img {
+        height: 340px;
+      }
+
+      .hero__floating-card {
+        position: static;
+        max-width: 100%;
+        margin-top: 0.85rem;
+      }
+
+      .hero__metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      .pillars-grid,
+      .infantil-checklist,
+      .stages-grid,
+      .differentials-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group--full {
+        grid-column: span 1;
+      }
+
+      .infra-card,
+      .infra-card--wide,
+      .infra-card--narrow {
+        grid-column: span 12;
+        min-height: 240px;
+      }
+
+      .cta-banner {
+        padding: 2rem 1.5rem;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       CHATBOT INTERATIVO DE ATENDIMENTO & AGENDAMENTO (WHATSAPP / SECRETARIA)
+       ========================================================================== */
+    .chat-launcher {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background-color: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.85rem 1.35rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.35);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chat-launcher:hover {
+      background-color: #15803D;
+      transform: translateY(-3px);
+    }
+
+    .chat-launcher__badge {
+      width: 10px;
+      height: 10px;
+      background-color: #FEF08A;
+      border-radius: 50%;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 5.25rem;
+      right: 1.5rem;
+      width: 380px;
+      max-width: calc(100vw - 2rem);
+      height: 520px;
+      max-height: calc(100vh - 7rem);
+      background-color: #EFEAE2;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      z-index: 1600;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-widget.open {
+      display: flex;
+      animation: slideUpChat 0.25s ease;
+    }
+
+    @keyframes slideUpChat {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+      color: #FFFFFF;
+      padding: 0.95rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .chat-header__profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .chat-header__avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .chat-header__avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .chat-header__info strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.2;
+    }
+
+    .chat-header__info span {
+      font-size: 0.78rem;
+      color: #D1FAE5;
+    }
+
+    .chat-header__close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chat-header__close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background-image: radial-gradient(rgba(10, 34, 64, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .chat-msg {
+      max-width: 84%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      word-wrap: break-word;
+    }
+
+    .chat-msg--bot {
+      align-self: flex-start;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      border-top-left-radius: 2px;
+    }
+
+    .chat-msg--user {
+      align-self: flex-end;
+      background-color: #DCF8C6;
+      color: #0F172A;
+      border-top-right-radius: 2px;
+    }
+
+    .chat-msg--thanks {
+      align-self: center;
+      max-width: 95%;
+      background: linear-gradient(135deg, var(--navy-primary), var(--crimson-primary));
+      color: #FFFFFF;
+      text-align: center;
+      font-weight: 700;
+      padding: 1rem;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .chat-msg__time {
+      display: block;
+      font-size: 0.68rem;
+      color: #64748B;
+      text-align: right;
+      margin-top: 0.25rem;
+    }
+
+    .chat-msg--thanks .chat-msg__time {
+      color: rgba(255,255,255,0.85);
+    }
+
+    .chat-quick-replies {
+      padding: 0.5rem 0.85rem;
+      background-color: #F8FAFC;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .quick-reply-btn {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--navy-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-reply-btn:hover {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      border-color: var(--navy-primary);
+    }
+
+    .chat-input-area {
+      background-color: #F0F2F5;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      color: #0F172A;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background-color: #128C7E;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .chat-send-btn:hover {
+      background-color: #075E54;
+    }
+
+    /* Banner/Modal de Agradecimento ao Agendar no Formulário Principal também */
+    .thanks-highlight {
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: inline-block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__info">
+        <span class="topbar__item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (11) 91534-3340 | Secretaria: Seg a Sex, 7h30 às 18h
+        </span>
+        <span class="topbar__item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          R. Cinqüenta e Sete, 303-211 - São Rafael
+        </span>
+      </div>
+      <div>
+        <span class="topbar__badge">Matrículas Abertas • Educação Infantil Integral (3 a 5 anos)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal com a Logo Enviada pelo Usuário -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO)">
+        <img
+          src="logo-cesa.png"
+          alt="Logo CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO)"
+          class="brand__logo-img"
+          onerror="this.onerror=null; this.src='https://placehold.co/240x80/FFFFFF/0A2240?text=CESA+%7C+Santo+Agostinho';"
+        />
+        <div class="brand__text">
+          <span class="brand__name">CESA</span>
+          <span class="brand__sub">Centro Educacional Santo Agostinho</span>
+        </div>
+      </a>
+
+      <!-- Navegação Principal -->
+      <nav class="nav" id="mainNav" aria-label="Navegação Principal">
+        <ul class="nav__list">
+          <li><a href="#sobre" class="nav__link">Nossa Proposta</a></li>
+          <li><a href="#educacao-infantil" class="nav__link">Turmas (3 a 5 anos)</a></li>
+          <li><a href="#vivencias" class="nav__link">Vivências</a></li>
+          <li><a href="#estrutura" class="nav__link">Espaços</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+        <button type="button" class="btn btn--primary btn--sm" data-open-visit-modal>
+          Agende uma Visita
+        </button>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__pill">
+            <span class="hero__pill-dot"></span>
+            Educação Infantil Integral • Crianças de 3 a 5 anos
+          </div>
+          <h1 class="hero__title">
+            Onde as primeiras descobertas ganham <span>afeto, sentido e alegria</span>.
+          </h1>
+          <p class="hero__desc">
+            No CESA (Centro Educacional Santo Agostinho), acolhemos crianças de 3 a 5 anos em Período Integral em um ambiente seguro, lúdico e inspirador, unindo valores humanos, brincadeiras intencionais e estímulo ao desenvolvimento infantil.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-open-visit-modal>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Agendar Visita Guiada
+            </button>
+            <a href="#educacao-infantil" class="btn btn--outline">
+              Conhecer Turmas (3 a 5 anos)
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div>
+              <div class="metric__number">3 a 5<span>anos</span></div>
+              <div class="metric__label">Foco exclusivo na 1ª infância</div>
+            </div>
+            <div>
+              <div class="metric__number">15<span>anos</span></div>
+              <div class="metric__label">De tradição e acolhimento</div>
+            </div>
+            <div>
+              <div class="metric__number">1<span>professora</span></div>
+              <div class="metric__label">Pedagoga dedicada por sala</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80"
+              alt="Criança sorrindo durante atividade lúdica na Educação Infantil do CESA"
+              onerror="this.src='https://placehold.co/800x600/0A2240/FFFFFF?text=CESA+Educacao+Infantil'"
+            />
+          </div>
+
+          <div class="hero__floating-card hero__floating-card--top">
+            <div class="floating-icon floating-icon--red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="floating-text">
+              <strong>Adaptação Acolhedora</strong>
+              <span>Respeito ao ritmo de cada criança</span>
+            </div>
+          </div>
+
+          <div class="hero__floating-card hero__floating-card--bottom">
+            <div class="floating-icon floating-icon--gold">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="floating-text">
+              <strong>Período Integral</strong>
+              <span>Acolhimento, oficinas e nutrição balanceada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 1: NOSSA PROPOSTA PARA A PRIMEIRA INFÂNCIA
+         ====================================================================== -->
+    <section class="section" id="sobre">
+      <div class="container about__grid">
+        <div class="about__media">
+          <img
+            class="about__img"
+            src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80"
+            alt="Crianças brincando com blocos educativos e desenvolvendo a coordenação motora"
+            onerror="this.src='https://placehold.co/800x600/0A2240/FFFFFF?text=Primeira+Infancia+CESA'"
+          />
+          <blockquote class="about__quote-box">
+            <p>"Na infância, cada pergunta é uma semente de sabedoria e cada brincadeira é uma ponte para o conhecimento."</p>
+            <cite>— Filosofia Agostiniana • Educação Infantil CESA</cite>
+          </blockquote>
+        </div>
+
+        <div class="about__content">
+          <span class="section-badge">Nossa Essência &amp; Cuidado</span>
+          <h2>Um espaço criado para encantar, proteger e despertar a curiosidade dos pequenos.</h2>
+          <p>
+            Dos 3 aos 5 anos, o cérebro humano vive sua fase mais fértil de conexões. No <strong>CESA</strong>, unimos o carinho da tradição agostiniana às diretrizes mais atuais da Base Nacional Comum Curricular (BNCC), garantindo que o brincar e o cuidar caminhem sempre juntos com o educar.
+          </p>
+          <p>
+            Valorizamos a escuta sensível da criança, a parceria transparente com as famílias no dia a dia e o desenvolvimento gradual da autonomia, da linguagem e da convivência fraterna.
+          </p>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <h3 class="pillar-card__title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E31C25" stroke-width="2.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Vínculo e Afetividade
+              </h3>
+              <p class="pillar-card__desc">Turmas reduzidas com professora pedagoga dedicada em tempo integral para atenção individualizada.</p>
+            </article>
+
+            <article class="pillar-card">
+              <h3 class="pillar-card__title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E31C25" stroke-width="2.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Brincar Intencional
+              </h3>
+              <p class="pillar-card__desc">Atividades sensoriais, jogos simbólicos e descobertas que estimulam a criatividade.</p>
+            </article>
+
+            <article class="pillar-card">
+              <h3 class="pillar-card__title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E31C25" stroke-width="2.4"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Linguagem &amp; Letramento
+              </h3>
+              <p class="pillar-card__desc">Contação de histórias, rodas de conversa e contato natural com o universo das letras.</p>
+            </article>
+
+            <article class="pillar-card">
+              <h3 class="pillar-card__title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E31C25" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Rotina Segura &amp; Saudável
+              </h3>
+              <p class="pillar-card__desc">Cardápio acompanhado por nutricionista, higiene assistida e comunicação diária via agenda digital.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 2: EDUCAÇÃO INFANTIL (2 A 5 ANOS) — ÚNICO SEGMENTO DETALHADO
+         ====================================================================== -->
+    <section class="section section--alt" id="educacao-infantil">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Segmento Exclusivo • 3 a 5 anos</span>
+          <h2 class="section-title">Educação Infantil CESA: cada fase respeitada com carinho e propósito</h2>
+          <p class="section-subtitle">
+            Organizamos nossa Educação Infantil exclusivamente em Período Integral em três etapas progressivas — Maternal 3, Pré 1 e Pré 2 — garantindo desafios adequados à maturidade motora, emocional e cognitiva de cada idade.
+          </p>
+        </div>
+
+        <!-- Visão Geral Completa do Segmento 2 a 5 anos -->
+        <div class="infantil-overview">
+          <div class="infantil-overview__media">
+            <span class="infantil-overview__badge">3 a 5 anos • Exclusivo Período Integral</span>
+            <img
+              src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80"
+              alt="Crianças pintando e explorando cores em aula de artes na Educação Infantil"
+              onerror="this.src='https://placehold.co/800x600/0A2240/FFFFFF?text=Educacao+Infantil+2+a+5+anos'"
+            />
+          </div>
+
+          <div class="infantil-overview__body">
+            <h3 class="infantil-overview__title">Desenvolvimento integral nos Campos de Experiência da BNCC</h3>
+            <p class="infantil-overview__text">
+              Nossa proposta pedagógica trabalha os cinco campos de experiência essenciais da primeira infância: <em>O eu, o outro e o nós</em>; <em>Corpo, gestos e movimentos</em>; <em>Traços, sons, cores e formas</em>; <em>Escuta, fala, pensamento e imaginação</em>; e <em>Espaços, tempos, quantidades, relações e transformações</em>.
+            </p>
+
+            <ul class="infantil-checklist">
+              <li>Adaptação gradativa e individualizada</li>
+              <li>Atendimento exclusivo em Período Integral</li>
+              <li>Psicomotricidade e expressão corporal</li>
+              <li>Musicalização, artes visuais e teatro</li>
+              <li>Horta pedagógica e educação ambiental</li>
+              <li>Culinária experimental e hábitos saudáveis</li>
+              <li>Refeições balanceadas e momento do descanso</li>
+              <li>Agenda digital em tempo real para os pais</li>
+            </ul>
+
+            <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn--primary" data-open-visit-modal>
+                Agendar Visita na Educação Infantil
+              </button>
+              <button type="button" class="btn btn--outline" data-stage="rotina">
+                Ver Rotina Diária Completa
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhamento por Faixa Etária (3, 4 e 5 anos) -->
+        <h3 class="stages-title">Conheça nossas turmas por faixa etária (3 a 5 anos)</h3>
+
+        <div class="stages-grid">
+          <article class="stage-card">
+            <span class="stage-card__age">3 anos completos</span>
+            <h4 class="stage-card__name">Maternal 3</h4>
+            <p class="stage-card__desc">
+              Desenvolvimento da autonomia nas tarefas cotidianas, brincadeiras simbólicas e de faz de conta, expressão artística e primeiras noções de cores, formas e quantidades.
+            </p>
+            <div class="stage-card__focus">
+              <strong>Foco principal:</strong> Autonomia, expressão oral e convivência em grupo.
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" data-stage="maternal3">
+              Detalhes do Maternal 3
+            </button>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-card__age">4 anos completos</span>
+            <h4 class="stage-card__name">Pré 1</h4>
+            <p class="stage-card__desc">
+              Curiosidade investigativa, projetos de descoberta da natureza, coordenação motora fina, reconhecimento do próprio nome e jogos cooperativos.
+            </p>
+            <div class="stage-card__focus">
+              <strong>Foco principal:</strong> Raciocínio lógico inicial, projetos e criatividade.
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" data-stage="pre1">
+              Detalhes do Pré 1
+            </button>
+          </article>
+
+          <article class="stage-card">
+            <span class="stage-card__age">5 anos completos</span>
+            <h4 class="stage-card__name">Pré 2</h4>
+            <p class="stage-card__desc">
+              Letramento lúdico, consciência fonológica, raciocínio matemático concreto e protagonismo infantil, preparando a criança com segurança para o 1º ano.
+            </p>
+            <div class="stage-card__focus">
+              <strong>Foco principal:</strong> Prontidão para alfabetização e autoconfiança.
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" data-stage="pre2">
+              Detalhes do Pré 2
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 3: VIVÊNCIAS ESPECIAIS DA EDUCAÇÃO INFANTIL
+         ====================================================================== -->
+    <section class="section" id="vivencias">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Aprendizagem Viva</span>
+          <h2 class="section-title">Vivências que enriquecem o dia a dia das crianças</h2>
+          <p class="section-subtitle">
+            Ao longo do Período Integral, além das atividades em sala com a professora regente, os alunos de 3 a 5 anos participam semanalmente de oficinas conduzidas por especialistas.
+          </p>
+        </div>
+
+        <div class="differentials-grid">
+          <article class="diff-card">
+            <div class="diff-card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3 class="diff-card__title">Artes Visuais &amp; Criatividade</h3>
+            <p class="diff-card__desc">
+              Exploração de tintas, texturas, colagens, argila e materiais recicláveis, incentivando a imaginação, a coordenação motora e a livre expressão artística.
+            </p>
+          </article>
+
+          <article class="diff-card">
+            <div class="diff-card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3 class="diff-card__title">Musicalização &amp; Ritmo</h3>
+            <p class="diff-card__desc">
+              Exploração de instrumentos infantis, percepção sonora, canto coletivo e expressão corporal que estimulam a memória e a sensibilidade.
+            </p>
+          </article>
+
+          <article class="diff-card">
+            <div class="diff-card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="diff-card__title">Psicomotricidade &amp; Movimento</h3>
+            <p class="diff-card__desc">
+              Circuitos motores, equilíbrio, lateralidade e brincadeiras ao ar livre que fortalecem o corpo e a confiança da criança em seus movimentos.
+            </p>
+          </article>
+
+          <article class="diff-card">
+            <div class="diff-card__icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="diff-card__title">Educação Socioemocional</h3>
+            <p class="diff-card__desc">
+              Rodas de sentimentos, empatia, partilha e resolução pacífica de conflitos inspirados nos valores humanos de Santo Agostinho.
+            </p>
+          </article>
+        </div>
+
+        <div class="cta-banner">
+          <div class="cta-banner__text">
+            <h3>Atendimento exclusivo em Período Integral</h3>
+            <p>
+              Nossa Educação Infantil funciona exclusivamente em Período Integral, oferecendo refeições balanceadas elaboradas por nutricionista, momento do descanso, oficinas criativas e acompanhamento acolhedor durante todo o dia.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary" data-open-visit-modal>
+            Consultar Horários e Valores
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 4: ESPAÇOS DA EDUCAÇÃO INFANTIL (GALERIA)
+         ====================================================================== -->
+    <section class="section section--alt" id="estrutura">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Ambientes Planejados</span>
+          <h2 class="section-title">Espaços exclusivos, seguros e pensados na altura das crianças</h2>
+          <p class="section-subtitle">
+            Toda a ala da Educação Infantil conta com mobiliário ergonômico, cantos arredondados, monitoramento e acesso exclusivo para os pequenos de 3 a 5 anos.
+          </p>
+        </div>
+
+        <div class="infra-grid">
+          <article class="infra-card infra-card--wide">
+            <img
+              src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=80"
+              alt="Parque infantil ao ar livre com piso emborrachado e brinquedos seguros"
+              onerror="this.src='https://placehold.co/800x500/0A2240/FFFFFF?text=Parque+Infantil+CESA'"
+            />
+            <div class="infra-card__overlay">
+              <span class="infra-card__tag">Lazer &amp; Natureza</span>
+              <h3 class="infra-card__title">Parque Exclusivo &amp; Horta Sensorial</h3>
+              <p class="infra-card__desc">Piso emborrachado de absorção de impacto, casinha de bonecas, tanque de areia higienizado e horta cuidada pelas turmas.</p>
+            </div>
+          </article>
+
+          <article class="infra-card infra-card--narrow">
+            <img
+              src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80"
+              alt="Brinquedoteca e cantinho da leitura infantil"
+              onerror="this.src='https://placehold.co/600x500/8B151B/FFFFFF?text=Brinquedoteca+e+Leitura'"
+            />
+            <div class="infra-card__overlay">
+              <span class="infra-card__tag">Imaginação</span>
+              <h3 class="infra-card__title">Brinquedoteca &amp; Cantinho do Conto</h3>
+              <p class="infra-card__desc">Acervo de livros ilustrados, fantoches, fantasias e jogos pedagógicos.</p>
+            </div>
+          </article>
+
+          <article class="infra-card infra-card--narrow">
+            <img
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=700&q=80"
+              alt="Refeitório infantil colorido e higienizado"
+              onerror="this.src='https://placehold.co/600x500/0A2240/FFFFFF?text=Refeitorio+e+Lactario'"
+            />
+            <div class="infra-card__overlay">
+              <span class="infra-card__tag">Nutrição &amp; Cuidado</span>
+              <h3 class="infra-card__title">Refeitório Infantil &amp; Sala do Sono</h3>
+              <p class="infra-card__desc">Mesas na altura das crianças, cardápio nutritivo e sala climatizada para descanso.</p>
+            </div>
+          </article>
+
+          <article class="infra-card infra-card--wide">
+            <img
+              src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80"
+              alt="Salas de aula amplas, iluminadas e adaptadas para crianças de 3 a 5 anos"
+              onerror="this.src='https://placehold.co/800x500/0A2240/FFFFFF?text=Salas+Ludicas+CESA'"
+            />
+            <div class="infra-card__overlay">
+              <span class="infra-card__tag">Conforto &amp; Segurança</span>
+              <h3 class="infra-card__title">Salas Lúdicas &amp; Banheiros Adaptados</h3>
+              <p class="infra-card__desc">Ambientes climatizados, iluminação natural, sanitários infantis integrados e fraldário equipado.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SEÇÃO 5: PROCESSO DE MATRÍCULAS & CONTATO
+         ====================================================================== -->
+    <section class="section" id="contato">
+      <div class="container contact__grid">
+        <div class="contact-info">
+          <span class="contact-info__badge">Matrículas Educação Infantil</span>
+          <h2>Traga seu filho para conhecer o CESA de perto.</h2>
+          <p>
+            Agende uma visita personalizada com nossa coordenação da Educação Infantil. Vocês poderão conhecer as salas, o parque e conversar sobre a adaptação do seu filho.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Endereço</strong>
+                <span>R. Cinqüenta e Sete, 303-211 - São Rafael, São Paulo – SP</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Telefone &amp; Secretaria</strong>
+                <span>(11) 91534-3340 • secretaria@cesaeducacional.com.br</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <strong>Horário de Atendimento</strong>
+                <span>Segunda a Sexta-feira, das 07h30 às 18h00</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <button type="button" class="btn-whatsapp" id="openChatFromContact" style="border: none; cursor: pointer;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Iniciar Conversa e Agendar Visita Agora
+            </button>
+            <a
+              href="https://wa.me/5511915343340?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20para%20a%20Educa%C3%A7%C3%A3o%20Infantil%20Integral%20(3%20a%205%20anos)%20no%20CESA."
+              target="_blank"
+              rel="noopener noreferrer"
+              style="text-align: center; font-size: 0.86rem; color: rgba(255,255,255,0.85); text-decoration: underline;"
+            >
+              Ou abrir diretamente no aplicativo WhatsApp ((11) 91534-3340)
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Agende sua visita ou solicite informações</h3>
+          <p>Preencha os dados abaixo e nossa equipe retornará em até 2 horas úteis.</p>
+
+          <form id="enrollmentForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group" id="groupName">
+                <label for="parentName" class="form-label">Nome do Responsável *</label>
+                <input type="text" id="parentName" name="parentName" class="form-control" placeholder="Ex: Mariana Oliveira" required />
+                <span class="form-error">Por favor, informe o nome do responsável.</span>
+              </div>
+
+              <div class="form-group" id="groupPhone">
+                <label for="parentPhone" class="form-label">Telefone / WhatsApp *</label>
+                <input type="tel" id="parentPhone" name="parentPhone" class="form-control" placeholder="(11) 99999-9999" required />
+                <span class="form-error">Informe um telefone válido com DDD.</span>
+              </div>
+
+              <div class="form-group" id="groupEmail">
+                <label for="parentEmail" class="form-label">E-mail *</label>
+                <input type="email" id="parentEmail" name="parentEmail" class="form-control" placeholder="seuemail@exemplo.com" required />
+                <span class="form-error">Por favor, insira um e-mail válido.</span>
+              </div>
+
+              <div class="form-group" id="groupSegment">
+                <label for="studentSegment" class="form-label">Turma / Faixa Etária — Período Integral (3 a 5 anos) *</label>
+                <select id="studentSegment" name="studentSegment" class="form-control" required>
+                  <option value="">Selecione a turma...</option>
+                  <option value="Maternal 3 (3 anos - Integral)">Maternal 3 — Crianças de 3 anos (Integral)</option>
+                  <option value="Pré 1 (4 anos - Integral)">Pré 1 — Crianças de 4 anos (Integral)</option>
+                  <option value="Pré 2 (5 anos - Integral)">Pré 2 — Crianças de 5 anos (Integral)</option>
+                </select>
+                <span class="form-error">Selecione a turma desejada.</span>
+              </div>
+
+              <div class="form-group" id="groupDate">
+                <label for="visitDate" class="form-label">Que dia gostaria de visitar o local? *</label>
+                <input type="date" id="visitDate" name="visitDate" class="form-control" required />
+                <span class="form-error">Selecione o dia da visita.</span>
+              </div>
+
+              <div class="form-group" id="groupTime">
+                <label for="visitTime" class="form-label">Que horas pretende ir? *</label>
+                <select id="visitTime" name="visitTime" class="form-control" required>
+                  <option value="">Selecione o horário...</option>
+                  <option value="08:30">08:30 (Manhã)</option>
+                  <option value="10:00">10:00 (Manhã)</option>
+                  <option value="14:00">14:00 (Tarde)</option>
+                  <option value="15:30">15:30 (Tarde)</option>
+                  <option value="17:00">17:00 (Final da tarde)</option>
+                </select>
+                <span class="form-error">Selecione o horário desejado.</span>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="message" class="form-label">Observações ou dúvidas sobre o local (opcional)</label>
+                <textarea id="message" name="message" rows="2" class="form-control" placeholder="Conte-nos algo sobre seu filho ou tire suas dúvidas sobre o Período Integral..."></textarea>
+              </div>
+
+              <div class="form-group form-group--full">
+                <button type="submit" class="btn btn--primary" style="width: 100%;">
+                  Solicitar Agendamento de Visita
+                </button>
+              </div>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" style="flex-shrink: 0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <div>
+                <strong style="display: block; margin-bottom: 2px;">Solicitação recebida com sucesso!</strong>
+                <span id="feedbackDetails">Agradecemos o interesse no Centro Educacional Santo Agostinho. Em breve nossa secretaria entrará em contato.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ INSTITUCIONAL (FOOTER)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="footer__logo-box" aria-label="CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO)">
+          <img
+            src="logo-cesa.png"
+            alt="Logo CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO)"
+            onerror="this.onerror=null; this.src='https://placehold.co/240x80/FFFFFF/0A2240?text=CESA+%7C+Santo+Agostinho';"
+          />
+        </a>
+        <p class="footer__about">
+          Educação Infantil de excelência em Período Integral para crianças de 3 a 5 anos, unindo acolhimento afetivo, ludicidade e os valores humanos agostinianos.
+        </p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/cesa.sp/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram do CESA">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#contato" class="social-link" aria-label="Facebook do CESA">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#contato" class="social-link" aria-label="YouTube do CESA">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Navegação</h4>
+        <ul class="footer__links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Nossa Proposta</a></li>
+          <li><a href="#educacao-infantil">Turmas (3 a 5 anos)</a></li>
+          <li><a href="#vivencias">Vivências</a></li>
+          <li><a href="#estrutura">Espaços</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Educação Infantil Integral</h4>
+        <ul class="footer__links">
+          <li><a href="#educacao-infantil" data-stage="maternal3">Maternal 3 (3 anos)</a></li>
+          <li><a href="#educacao-infantil" data-stage="pre1">Pré 1 (4 anos)</a></li>
+          <li><a href="#educacao-infantil" data-stage="pre2">Pré 2 (5 anos)</a></li>
+          <li><a href="#educacao-infantil" data-stage="rotina">Rotina Diária Integral</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Atendimento</h4>
+        <ul class="footer__links">
+          <li>R. Cinqüenta e Sete, 303-211</li>
+          <li>São Rafael – São Paulo/SP</li>
+          <li>Tel: (11) 91534-3340</li>
+          <li>secretaria@cesaeducacional.com.br</li>
+          <li>Seg a Sex: 07h30 às 18h00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="currentYear"></span> CESA (CENTRO EDUCACIONAL SANTO AGOSTINHO). Todos os direitos reservados.</p>
+      <p>Educação Infantil Integral (3 a 5 anos) • Valores Agostinianos</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL INTERATIVO DE DETALHES DAS TURMAS (3 A 5 ANOS) E ROTINA DIÁRIA INTEGRAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal__close" id="closeModal" aria-label="Fechar janela">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="modal__badge" id="modalBadge">Educação Infantil</span>
+      <h3 class="modal__title" id="modalTitle">Título da Turma</h3>
+      <p class="modal__desc" id="modalDesc">Descrição detalhada da faixa etária.</p>
+      <ul class="modal__list" id="modalList"></ul>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn btn--primary" id="modalCtaBtn" style="flex: 1;">
+          Agendar Visita para esta Turma
+        </button>
+        <button type="button" class="btn btn--outline" id="modalCloseSecondary">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================
+       CHAT INTERATIVO DA SECRETARIA (CONVERSA E AGENDAMENTO DE VISITA)
+       ======================================================================== -->
+  <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Abrir conversa com o CESA">
+    <span class="chat-launcher__badge"></span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Fale Conosco • Agende Visita</span>
+  </button>
+
+  <aside class="chat-widget" id="chatWidget" aria-label="Atendimento Online CESA">
+    <div class="chat-header">
+      <div class="chat-header__profile">
+        <div class="chat-header__avatar">
+          <img src="logo-cesa.png" alt="CESA" onerror="this.src='https://placehold.co/80x80/FFFFFF/0A2240?text=CESA';" />
+        </div>
+        <div class="chat-header__info">
+          <strong>Secretaria CESA</strong>
+          <span>Online • (11) 91534-3340</span>
+        </div>
+      </div>
+      <button type="button" class="chat-header__close" id="chatCloseBtn" aria-label="Fechar conversa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg chat-msg--bot">
+        Olá! Seja muito bem-vindo(a) ao <strong>CESA (Centro Educacional Santo Agostinho)</strong>! 👋<br/>
+        Envie sua primeira mensagem abaixo para começarmos a conversar sobre a nossa Educação Infantil Integral (3 a 5 anos).
+        <span class="chat-msg__time">Agora</span>
+      </div>
+    </div>
+
+    <div class="chat-quick-replies" id="chatQuickReplies">
+      <button type="button" class="quick-reply-btn" data-quick="Olá! Gostaria de conhecer a escola.">Olá! Quero conhecer a escola</button>
+      <button type="button" class="quick-reply-btn" data-quick="Tenho interesse na Educação Infantil Integral">Educação Infantil Integral</button>
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Digite sua mensagem aqui..." autocomplete="off" required />
+      <button type="submit" class="chat-send-btn" aria-label="Enviar mensagem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mainNav.querySelectorAll('a, button').forEach(item => {
+        item.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      const stagesData = {
+        maternal3: {
+          badge: 'Maternal 3 • Crianças de 3 anos (Período Integral)',
+          title: 'Autonomia, imaginação e expressão criativa',
+          desc: 'Aos 3 anos, a criança amplia sua comunicação e adora o faz de conta. Em Período Integral, nossas atividades incentivam a independência, a socialização e a convivência amigável.',
+          selectValue: 'Maternal 3 (3 anos - Integral)',
+          highlights: [
+            'Rodas de conversa diárias para expressão de ideias, desejos e sentimentos',
+            'Oficinas de artes visuais, colagem, pintura e modelagem',
+            'Musicalização, contação de histórias e brincadeiras sensoriais',
+            'Desenvolvimento da autonomia: guardar pertences, alimentar-se e cuidar de si'
+          ]
+        },
+        pre1: {
+          badge: 'Pré 1 • Crianças de 4 anos (Período Integral)',
+          title: 'Curiosidade investigativa, natureza e jogos cooperativos',
+          desc: 'No Pré 1, transformamos as perguntas das crianças em projetos de investigação sobre animais, plantas, profissões e o mundo ao redor ao longo do dia integral.',
+          selectValue: 'Pré 1 (4 anos - Integral)',
+          highlights: [
+            'Projetos de ciências e horta pedagógica com observação prática',
+            'Jogos de contagem, classificação, sequências e noções espaciais',
+            'Coordenação motora fina com recortes, traçados e construções',
+            'Oficinas semanais de Musicalização, Artes Visuais e Psicomotricidade'
+          ]
+        },
+        pre2: {
+          badge: 'Pré 2 • Crianças de 5 anos (Período Integral)',
+          title: 'Protagonismo infantil e transição segura para o Fundamental',
+          desc: 'No último ano da Educação Infantil, consolidamos a consciência fonológica, o raciocínio lógico e a autoconfiança sem perder a leveza do brincar.',
+          selectValue: 'Pré 2 (5 anos - Integral)',
+          highlights: [
+            'Letramento lúdico: reconhecimento de letras, sons e escrita espontânea',
+            'Raciocínio matemático concreto com jogos de tabuleiro e resolução de desafios',
+            'Projeto Literário anual com produção de livro ilustrado pelos próprios alunos',
+            'Vivência de integração gradual para uma passagem tranquila ao 1º ano'
+          ]
+        },
+        rotina: {
+          badge: 'Rotina Diária Integral • 3 a 5 anos',
+          title: 'Um dia completo e equilibrado entre brincar, aprender, nutrir e descansar',
+          desc: 'Nossa rotina em Período Integral é planejada para transmitir segurança emocional, ritmo saudável e estímulos criativos do início ao fim do dia.',
+          selectValue: 'Maternal 3 (3 anos - Integral)',
+          highlights: [
+            'Manhã — Acolhida afetiva, roda de conversa, atividades pedagógicas nos Campos de Experiência e lanche nutritivo',
+            'Meio-dia — Almoço balanceado elaborado por nutricionista e higiene assistida',
+            'Início da Tarde — Momento do descanso assistido e atividades tranquilas de leitura',
+            'Tarde — Oficinas criativas (Música, Artes, Psicomotricidade e Horta), parque ao ar livre e lanche da tarde'
+          ]
+        }
+      };
+
+      const infoModal = document.getElementById('infoModal');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalList = document.getElementById('modalList');
+      const modalCtaBtn = document.getElementById('modalCtaBtn');
+      const segmentSelect = document.getElementById('studentSegment');
+
+      let selectedModalOption = '';
+
+      function openStageModal(key) {
+        const data = stagesData[key];
+        if (!data) return;
+
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = data.desc;
+        selectedModalOption = data.selectValue;
+
+        modalList.innerHTML = '';
+        data.highlights.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          modalList.appendChild(li);
+        });
+
+        infoModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        infoModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-stage]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const stageKey = btn.getAttribute('data-stage');
+          if (stagesData[stageKey]) {
+            e.preventDefault();
+            openStageModal(stageKey);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-open-visit-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const contactSection = document.getElementById('contato');
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            document.getElementById('parentName').focus();
+          }, 550);
+        });
+      });
+
+      modalCtaBtn.addEventListener('click', () => {
+        closeModal();
+        if (selectedModalOption && segmentSelect) {
+          segmentSelect.value = selectedModalOption;
+        }
+        const contactSection = document.getElementById('contato');
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          document.getElementById('parentName').focus();
+        }, 550);
+      });
+
+      document.getElementById('closeModal').addEventListener('click', closeModal);
+      document.getElementById('modalCloseSecondary').addEventListener('click', closeModal);
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && infoModal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      const phoneInput = document.getElementById('parentPhone');
+      phoneInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 6) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        } else if (v.length > 2) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+        } else if (v.length > 0) {
+          v = `(${v}`;
+        }
+        e.target.value = v;
+      });
+
+      const form = document.getElementById('enrollmentForm');
+      const feedbackBox = document.getElementById('formFeedback');
+      const feedbackDetails = document.getElementById('feedbackDetails');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        const nameInput = document.getElementById('parentName');
+        const emailInput = document.getElementById('parentEmail');
+
+        const groupName = document.getElementById('groupName');
+        if (nameInput.value.trim().length < 3) {
+          groupName.classList.add('has-error');
+          nameInput.classList.add('error');
+          isValid = false;
+        } else {
+          groupName.classList.remove('has-error');
+          nameInput.classList.remove('error');
+        }
+
+        const groupPhone = document.getElementById('groupPhone');
+        const phoneDigits = phoneInput.value.replace(/\D/g, '');
+        if (phoneDigits.length < 10) {
+          groupPhone.classList.add('has-error');
+          phoneInput.classList.add('error');
+          isValid = false;
+        } else {
+          groupPhone.classList.remove('has-error');
+          phoneInput.classList.remove('error');
+        }
+
+        const groupEmail = document.getElementById('groupEmail');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+          groupEmail.classList.add('has-error');
+          emailInput.classList.add('error');
+          isValid = false;
+        } else {
+          groupEmail.classList.remove('has-error');
+          emailInput.classList.remove('error');
+        }
+
+        const groupSegment = document.getElementById('groupSegment');
+        if (!segmentSelect.value) {
+          groupSegment.classList.add('has-error');
+          segmentSelect.classList.add('error');
+          isValid = false;
+        } else {
+          groupSegment.classList.remove('has-error');
+          segmentSelect.classList.remove('error');
+        }
+
+        const dateInput = document.getElementById('visitDate');
+        const timeInput = document.getElementById('visitTime');
+        const groupDate = document.getElementById('groupDate');
+        const groupTime = document.getElementById('groupTime');
+
+        if (dateInput && !dateInput.value) {
+          groupDate.classList.add('has-error');
+          dateInput.classList.add('error');
+          isValid = false;
+        } else if (groupDate) {
+          groupDate.classList.remove('has-error');
+          dateInput.classList.remove('error');
+        }
+
+        if (timeInput && !timeInput.value) {
+          groupTime.classList.add('has-error');
+          timeInput.classList.add('error');
+          isValid = false;
+        } else if (groupTime) {
+          groupTime.classList.remove('has-error');
+          timeInput.classList.remove('error');
+        }
+
+        if (!isValid) return;
+
+        const chosenSegment = segmentSelect.value;
+        const firstName = nameInput.value.trim().split(' ')[0];
+        const formattedDate = dateInput && dateInput.value ? dateInput.value.split('-').reverse().join('/') : '';
+        const chosenTime = timeInput ? timeInput.value : '';
+
+        feedbackDetails.innerHTML = `
+          Olá, <strong>${firstName}</strong>! Sua visita para a turma <strong>${chosenSegment}</strong> foi agendada para o dia <strong>${formattedDate}</strong> às <strong>${chosenTime}</strong>.<br/>
+          <span class="thanks-highlight">Obrigado por escolher esse local!</span>
+        `;
+        feedbackBox.classList.add('show');
+
+        form.reset();
+      });
+
+      // ======================================================================
+      // LÓGICA DO CHAT INTERATIVO (FLUXO DE CONVERSA E AGENDAMENTO)
+      // ======================================================================
+      const chatLauncher = document.getElementById('chatLauncher');
+      const chatWidget = document.getElementById('chatWidget');
+      const chatCloseBtn = document.getElementById('chatCloseBtn');
+      const openChatFromContact = document.getElementById('openChatFromContact');
+      const chatMessages = document.getElementById('chatMessages');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatQuickReplies = document.getElementById('chatQuickReplies');
+
+      // Etapas da conversa:
+      // 0 = aguardando 1ª mensagem do usuário -> responde perguntando que dia e que horas gostaria de visitar
+      // 1 = usuário respondeu dia/hora -> confirma horário e continua conversando sobre o local (estrutura, parque, período integral, turmas)
+      // 2 = usuário continua conversando sobre o local -> responde sobre o local e pergunta se deseja confirmar o agendamento da visita
+      // 3 = agendamento confirmado -> exibe "Obrigado por escolher esse local!"
+      let chatStep = 0;
+      let savedVisitDetails = '';
+
+      function getCurrentTimeStr() {
+        const now = new Date();
+        return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function appendMessage(text, sender = 'bot', isThanks = false) {
+        const msgDiv = document.createElement('div');
+        if (isThanks) {
+          msgDiv.className = 'chat-msg chat-msg--thanks';
+        } else {
+          msgDiv.className = `chat-msg ${sender === 'user' ? 'chat-msg--user' : 'chat-msg--bot'}`;
+        }
+        msgDiv.innerHTML = `${text}<span class="chat-msg__time">${getCurrentTimeStr()}</span>`;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function setQuickReplies(options) {
+        chatQuickReplies.innerHTML = '';
+        if (!options || options.length === 0) {
+          chatQuickReplies.style.display = 'none';
+          return;
+        }
+        chatQuickReplies.style.display = 'flex';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quick-reply-btn';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            handleUserMessage(opt.value);
+          });
+          chatQuickReplies.appendChild(btn);
+        });
+      }
+
+      function openChat() {
+        chatWidget.classList.add('open');
+        setTimeout(() => chatInput.focus(), 150);
+      }
+
+      chatLauncher.addEventListener('click', () => {
+        if (chatWidget.classList.contains('open')) {
+          chatWidget.classList.remove('open');
+        } else {
+          openChat();
+        }
+      });
+
+      chatCloseBtn.addEventListener('click', () => {
+        chatWidget.classList.remove('open');
+      });
+
+      if (openChatFromContact) {
+        openChatFromContact.addEventListener('click', openChat);
+      }
+
+      function handleUserMessage(userText) {
+        const trimmed = userText.trim();
+        if (!trimmed) return;
+
+        appendMessage(trimmed, 'user');
+        chatInput.value = '';
+
+        setTimeout(() => {
+          const lower = trimmed.toLowerCase();
+
+          if (chatStep === 0) {
+            // 1ª mensagem do usuário -> pergunta que dia gostaria de visitar o local e que horas iria ir
+            appendMessage(
+              'Que alegria falar com você! 😊 Para conhecermos melhor a nossa escola, <strong>que dia você gostaria de vir visitar o local e que horas você pretende ir?</strong>',
+              'bot'
+            );
+            setQuickReplies([
+              { label: 'Amanhã às 10h00', value: 'Gostaria de ir amanhã às 10h00' },
+              { label: 'Quinta-feira às 14h30', value: 'Posso ir na quinta-feira às 14h30' },
+              { label: 'Sexta-feira às 09h00', value: 'Sexta-feira às 09h00 seria ótimo' }
+            ]);
+            chatStep = 1;
+          } else if (chatStep === 1) {
+            // Usuário informou o dia e horário -> continua a conversa falando sobre o local
+            savedVisitDetails = trimmed;
+            appendMessage(
+              `Perfeito! Anotei sua preferência (<em>"${savedVisitDetails}"</em>). 📝<br/><br/>
+              Enquanto preparamos tudo para receber vocês, deixe-me contar um pouco sobre o <strong>nosso local</strong>: estamos na <strong>R. Cinqüenta e Sete, 303-211 - São Rafael</strong>. Nossa ala da Educação Infantil foi projetada exclusivamente para crianças de <strong>3 a 5 anos em Período Integral</strong>, com parque emborrachado ao ar livre, horta sensorial, brinquedoteca, refeitório infantil com cardápio de nutricionista e salas lúdicas climatizadas.<br/><br/>
+              Você gostaria de saber mais algum detalhe sobre o local ou já podemos <strong>confirmar o agendamento da sua visita</strong>?`,
+              'bot'
+            );
+            setQuickReplies([
+              { label: 'Quero saber sobre o Período Integral', value: 'Como funciona o Período Integral e a alimentação?' },
+              { label: 'Como são as turmas e segurança?', value: 'Como funciona a segurança e o cuidado com as crianças?' },
+              { label: 'Confirmar agendamento da visita!', value: 'Pode confirmar o agendamento da minha visita!' }
+            ]);
+            chatStep = 2;
+          } else if (chatStep === 2) {
+            // Verifica se o usuário está confirmando o agendamento ou perguntando mais sobre o local
+            const isConfirming =
+              lower.includes('confirmar') ||
+              lower.includes('agendar') ||
+              lower.includes('pode') ||
+              lower.includes('sim') ||
+              lower.includes('fechado') ||
+              lower.includes('combinado') ||
+              lower.includes('marcar');
+
+            if (isConfirming) {
+              appendMessage(
+                `Visita agendada com sucesso para: <strong>${savedVisitDetails}</strong>! ✅<br/>Nossa coordenação estará esperando vocês no CESA (R. Cinqüenta e Sete, 303-211 - São Rafael).`,
+                'bot'
+              );
+              setTimeout(() => {
+                appendMessage('Obrigado por escolher esse local! ❤️💙', 'bot', true);
+              }, 450);
+              setQuickReplies([
+                { label: 'Falar no WhatsApp (11) 91534-3340', value: 'Quero continuar pelo WhatsApp' }
+              ]);
+              chatStep = 3;
+            } else if (lower.includes('integral') || lower.includes('alimenta') || lower.includes('rotina')) {
+              appendMessage(
+                'No nosso <strong>Período Integral</strong>, as crianças têm acolhida afetiva, atividades pedagógicas lúdicas, oficinas de Música, Artes e Psicomotricidade, momento do descanso e todas as refeições balanceadas preparadas com acompanhamento nutricional. 🍎🎨<br/><br/>Podemos <strong>confirmar o agendamento da sua visita</strong> nesse dia e horário?',
+                'bot'
+              );
+              setQuickReplies([
+                { label: 'Sim, confirmar agendamento!', value: 'Sim, pode confirmar o agendamento da visita!' },
+                { label: 'Como é a estrutura física?', value: 'Me fale mais sobre o espaço físico da escola' }
+              ]);
+            } else {
+              appendMessage(
+                'Nosso espaço conta com acesso exclusivo para os pequenos de 3 a 5 anos, banheiros adaptados na altura das crianças, monitoramento e 1 professora pedagoga dedicada por turma para atenção total. 🏫✨<br/><br/>Deseja <strong>confirmar o agendamento da sua visita</strong> agora?',
+                'bot'
+              );
+              setQuickReplies([
+                { label: 'Confirmar agendamento agora!', value: 'Pode confirmar o agendamento da minha visita!' }
+              ]);
+            }
+          } else {
+            // Após agendamento concluído
+            if (lower.includes('whatsapp')) {
+              window.open('https://wa.me/5511915343340?text=Ol%C3%A1!%20Acabei%20de%20agendar%20minha%20visita%20pelo%20site%20do%20CESA.', '_blank');
+            }
+            appendMessage(
+              'Seu agendamento já está registrado com carinho! Se precisar alterar algo ou falar direto com nossa equipe, nosso WhatsApp é <strong>(11) 91534-3340</strong>. Obrigado por escolher esse local! 😊',
+              'bot'
+            );
+          }
+        }, 450);
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleUserMessage(chatInput.value);
+      });
+
+      // Bind initial quick replies
+      chatQuickReplies.querySelectorAll('.quick-reply-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleUserMessage(btn.getAttribute('data-quick'));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
